@@ -10,6 +10,8 @@ import {
   normalizeAtlasManifest,
   normalizeTreeManifest,
   reduceExplorerState,
+  resolveSafeLink,
+  safeAtlasLink,
 } from "../packages/tree-explorer/src/tree-explorer.mjs";
 
 function manifestFixture() {
@@ -383,5 +385,80 @@ describe("AIFT Tree Explorer engine", () => {
     expect(view.atlasDetail.selectedEntity.id).toBe(
       "publication-software-note",
     );
+  });
+});
+
+describe("safe link resolution", () => {
+  const base = "https://example.test/base/";
+
+  it("allows http(s) and resolves relative URLs against the base", () => {
+    expect(resolveSafeLink("https://example.test/a", base)).toBe(
+      "https://example.test/a",
+    );
+    expect(resolveSafeLink("/relative/a", base)).toBe(
+      "https://example.test/relative/a",
+    );
+    expect(resolveSafeLink("relative/a", base)).toBe(
+      "https://example.test/base/relative/a",
+    );
+  });
+
+  it("rejects non-http(s) schemes and malformed values", () => {
+    for (const value of [
+      "javascript:alert(1)",
+      "JaVaScRiPt:alert(1)",
+      "data:text/html,<script>alert(1)</script>",
+      "file:///etc/passwd",
+      "blob:https://example.test/uuid",
+      "vbscript:msgbox(1)",
+      "",
+      "   ",
+      null,
+      undefined,
+      42,
+    ]) {
+      expect(resolveSafeLink(value, base)).toBeNull();
+    }
+  });
+
+  it("rejects control characters that browsers may ignore", () => {
+    expect(resolveSafeLink("java\nscript:alert(1)", base)).toBeNull();
+    expect(resolveSafeLink(" javascript:alert(1) ", base)).toBeNull();
+  });
+
+  it("blocks unsafe Atlas entity links", () => {
+    expect(
+      safeAtlasLink({ label: "Repo", uri: "https://example.test/repo" }, base),
+    ).toEqual({ label: "Repo", href: "https://example.test/repo", blocked: false });
+    expect(
+      safeAtlasLink({ label: "Bad", uri: "javascript:alert(1)" }, base),
+    ).toEqual({ label: "Bad", href: null, blocked: true });
+  });
+
+  it("returns null for unsafe canonical and source URLs in details", () => {
+    const tree = normalizeTreeManifest({
+      ...manifestFixture(),
+      nodes: manifestFixture().nodes.map((node) =>
+        node.id === "physical-reality"
+          ? { ...node, canonicalUri: "javascript:alert(1)" }
+          : node,
+      ),
+    });
+    expect(getNodeDetail(tree, "physical-reality", base).canonicalUrl).toBeNull();
+
+    const edgeTree = normalizeTreeManifest({
+      ...manifestFixture(),
+      sourceRefs: [
+        ...manifestFixture().sourceRefs,
+        { id: "evil.source", label: "Evil", uri: "data:text/html,x" },
+      ],
+      edges: manifestFixture().edges.map((edge) =>
+        edge.id === "e-physical-life"
+          ? { ...edge, sourceRefs: ["evil.source"] }
+          : edge,
+      ),
+    });
+    const detail = getEdgeDetail(edgeTree, "e-physical-life", base);
+    expect(detail.sourceUrls.find((source) => source.id === "evil.source").href).toBeNull();
   });
 });
