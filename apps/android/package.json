@@ -16,7 +16,7 @@
   "dependencies": {
     "@capacitor/android": "8.4.3",
     "@capacitor/app": "latest",
-    "@capacitor/core": "8.4.3",
+    "@capacitor/core": "9.1.1",
     "@capacitor/device": "latest",
     "@capacitor/filesystem": "latest",
     "@capacitor/network": "latest",
