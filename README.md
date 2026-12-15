@@ -64,6 +64,18 @@ The [Explorer tests](tests/tree-explorer.test.mjs) exercise manifest normalizati
 
 ---
 
+### Living Genome package (V80 P1)
+
+`packages/living-genome` is a deterministic, revision-bound evidence package built with AIFT-Forge, not a new package manager. It bundles the canonical Flight Paper manifest/schema/projection, the Genesis Living Genome/Tree/Living Atlas manifests, the Genesis license, the ontology, dependency metadata, and P0/P1 evidence. Build, verify, and check the committed package with:
+
+```bash
+npm run living-genome:build
+npm run living-genome:verify
+npm run living-genome:check
+```
+
+The build is byte-identical on a clean rebuild; verification extracts the archive, checks archive/manifest digests, validates the dependency closure, rejects forbidden private-record keys, and re-checks pinned source digests offline. The package is a draft evidence bundle, not a runtime executor or production deployment; no private records, credentials, administrative permissions, or monetary balances are included.
+
 ## Book III — SOP-ALOHA-001 in the Forge
 
 The Federation loop is:
