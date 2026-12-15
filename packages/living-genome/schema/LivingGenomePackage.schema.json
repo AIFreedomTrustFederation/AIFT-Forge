@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIFT Living Genome Package",
+  "type": "object",
+  "required": ["schema", "packageId", "version", "status", "source", "authority", "roots", "entries", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "aift.living-genome.package.v1"},
+    "packageId": {"const": "aift.living-genome"},
+    "version": {"const": "0.1.0"},
+    "kind": {"const": "living-genome-package"},
+    "status": {"enum": ["draft", "canonical-draft", "active", "deprecated"]},
+    "source": {
+      "type": "object",
+      "required": ["flightPaper", "genesis", "forge"],
+      "additionalProperties": false,
+      "properties": {
+        "flightPaper": {"type": "object"},
+        "genesis": {"type": "object"},
+        "forge": {"type": "object"}
+      }
+    },
+    "authority": {
+      "type": "object",
+      "required": ["ratifiedAmendment", "executionAuthorized", "monetaryActivation", "productionCertified"],
+      "additionalProperties": false,
+      "properties": {
+        "ratifiedAmendment": {"const": false},
+        "executionAuthorized": {"const": false},
+        "monetaryActivation": {"const": false},
+        "productionCertified": {"const": false}
+      }
+    },
+    "roots": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "entries": {"type": "array", "items": {"type": "object"}},
+    "edges": {"type": "array", "items": {"type": "object"}}
+  }
+}

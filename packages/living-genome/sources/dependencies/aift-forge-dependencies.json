@@ -1,0 +1,31 @@
+{
+  "buildTimeDependencies": [
+    {
+      "minimum": "20",
+      "name": "node",
+      "note": "Node 20+ for the Forge build/verify CLI"
+    },
+    {
+      "name": "tar",
+      "note": "system tar for deterministic archive creation"
+    },
+    {
+      "name": "gzip",
+      "note": "system gzip -n for deterministic compression"
+    }
+  ],
+  "forgeHead": "2d43b6c22b478a7e5a578226bc09f41a2e454d8f",
+  "forgeRepository": "AIFreedomTrustFederation/AIFT-Forge",
+  "forgeRootLockSha256": "fb718a5d3715e680020da353dd0b0284c43479853a2c5349df27d8bcf6c80ad8",
+  "forgeRootPackageSha256": "fc743a3325ca55fffc6816fdaaeec7b9e81e3901afaeae0e4208ee2051a33521",
+  "notes": [
+    "The package bundles evidence and manifests, not executable runtime dependencies.",
+    "No external registry, package manager, or network fetch is required to build or verify.",
+    "Dependency advisories and license scans remain Forge release gates, not claims made by this package."
+  ],
+  "packageId": "aift.living-genome",
+  "runtimeDependencies": [],
+  "schema": "aift.living-genome.dependencies.v1",
+  "status": "canonical-draft",
+  "version": "0.1.0"
+}

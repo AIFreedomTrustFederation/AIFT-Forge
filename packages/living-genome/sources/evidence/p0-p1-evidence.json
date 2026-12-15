@@ -1,0 +1,48 @@
+{
+  "nonClaims": [
+    "No Phase II inheritance, Forge runtime package, runtime retrieval, deployment, or production authorization is claimed by this evidence file.",
+    "No private records, credentials, administrative permissions, or monetary balances are inherited."
+  ],
+  "observed": [
+    "Genesis PR #18 validate pass; AI PR #28 validate pass; both merged by protected process.",
+    "Genesis full suite 111 tests OK; AI full suite 57 tests OK before merge.",
+    "Genesis Living Genome JSON Schema enforcement added with negative schema-drift test.",
+    "No independent human review or production authorization is claimed."
+  ],
+  "p0": {
+    "aiFreedomTrust": {
+      "branch": "feat/living-genome-doctrine-v1",
+      "candidateHead": "ddb2c5e1c5d2c37a2d7de378521006e18659a5d7",
+      "localTests": "57 tests OK",
+      "mergeCommit": "d9bc7b58a2588c2ddfd975aaf9ed38b1d752d2a9",
+      "pullRequest": 28,
+      "repository": "AIFreedomTrustFederation/AI-Freedom-Trust",
+      "requiredCheck": "validate"
+    },
+    "genesis": {
+      "branch": "feat/living-genome-phase-i",
+      "candidateHead": "994004e2335d5e5834044395807cbf83525728cf",
+      "localTests": "111 tests OK",
+      "mergeCommit": "b8f3eb2b4d5b9d008fa95afd79a2d705f9826929",
+      "pullRequest": 18,
+      "repository": "AIFreedomTrustFederation/AIFT-Genesis",
+      "requiredCheck": "validate"
+    }
+  },
+  "p1": {
+    "buildCommand": "npm run living-genome:build",
+    "checkCommand": "npm run living-genome:check",
+    "deterministicRebuild": "verified byte-identical archive and metadata",
+    "forgeBranch": "feat/living-genome-package-v80",
+    "manifestEntries": 22,
+    "nonClaims": [
+      "No runtime executor, install/upgrade/rollback operation, retrieval protocol, deployment, or production authorization is claimed by P1."
+    ],
+    "offlineVerify": "verified without network",
+    "tamperTest": "rejected by archive digest and closure checks",
+    "verifyCommand": "npm run living-genome:verify"
+  },
+  "phase": "V80-P0-P1",
+  "schema": "aift.living-genome.evidence.v1",
+  "status": "implementation-local-and-protected-integration"
+}
