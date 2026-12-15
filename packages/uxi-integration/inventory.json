@@ -1,0 +1,43 @@
+{
+  "schema": "aift.uxi.design-inventory.v1",
+  "status": "foundation-candidate",
+  "owner": "AIFT-Forge",
+  "ledger": "https://github.com/AIFreedomTrustFederation/www.aifreedomtrust.com/issues/122",
+  "governance": "https://github.com/AIFreedomTrustFederation/www.aifreedomtrust.com/issues/82",
+  "verificationLedger": "https://github.com/AIFreedomTrustFederation/www.aifreedomtrust.com/issues/98",
+  "policy": {
+    "localFirst": true,
+    "paidServicesRequired": false,
+    "automaticInstall": false,
+    "automaticExecution": false,
+    "productionAuthorized": false,
+    "authorityTransferred": false
+  },
+  "nodes": [
+    {"id":"genesis-contract","kind":"federation","repository":"AIFT-Genesis","revision":"0f293706a9d1f813f78edf1071eb75f605f9bab7","paths":["schemas/uxi-integration.schema.json","templates/uxi-integration/.aift/uxi.json"],"status":"observed-source","requires":[],"optional":[],"purpose":"Canonical UXI source discovery schema"},
+    {"id":"os-uxi","kind":"federation","repository":"AIFT-OS","revision":"4091519872a7f7a63def8ebe98d1ff50b5f1b48e","paths":["internal/uxi/engine.go","internal/uxi/adapter.go","internal/uxi/integration.go","internal/uxi/types.go","internal/uxi/forge.go"],"status":"observed-source","requires":["genesis-contract"],"optional":[],"purpose":"Native control plane, sessions, adapters and evidence; future authorized jobs"},
+    {"id":"runtime","kind":"federation","repository":"AIFT-Runtime","revision":"8b319ea68edc5c33088f9969e4e841fbe5ce072e","paths":["aift.repo.json","runtime/android/aetherion-app/SPECTRAL-UXI.md"],"status":"observed-source","requires":[],"optional":[],"purpose":"Local runtime and spectral mobile parity"},
+    {"id":"skills-registry","kind":"federation","repository":"AIFT-Skills","revision":"0f8a2104e39a1b0c62121e29805cf7d2dae94153","paths":["README.md"],"status":"observed-source","requires":[],"optional":["agent-skills","penpot-ai-kit"],"purpose":"Canonical reusable skill registry; imports require review"},
+    {"id":"spectrum","kind":"federation","repository":"www.aifreedomtrust.com","revision":"5b09a9bf5babf69f12ceb29727187c9969174a2a","paths":["assets/living-spectrum/tokens.json","assets/living-spectrum/parity-v1.json","docs/living-spectrum/README.md"],"status":"observed-source","requires":[],"optional":["dtcg"],"purpose":"Existing proposed token and parity source; do not duplicate"},
+    {"id":"forge","kind":"federation","repository":"AIFT-Forge","revision":"cb44464f93beafbd0eaa76493d5ebea8b626a11e","paths":["aift-dependency-policy.json","package.json","docs/AIFT_FORGE_DESIGN_REQUIREMENTS.md"],"status":"observed-source","requires":["genesis-contract","spectrum","skills-registry"],"optional":["penpot","openpencil","onlook"],"purpose":"Source ownership and dependency policy for reusable design tooling"},
+    {"id":"cortex","kind":"federation","repository":"c-848263","revision":"4a6d232b6de632e290da67e0de4a8775a5e36f48","paths":["package.json","docs/DREAMWEAVER-AUTONOMOUS-AI-STUDIO.md"],"status":"observed-source","requires":["forge","os-uxi","runtime"],"optional":[],"purpose":"Existing Federation Studio and DreamWeaver client"},
+    {"id":"penpot","kind":"upstream","url":"https://github.com/penpot/penpot","licenseExpectation":"MPL-2.0","revision":null,"status":"candidate","requires":[],"optional":[],"purpose":"Optional self-hosted collaborative design and official MCP bridge"},
+    {"id":"penpot-ai-kit","kind":"upstream","url":"https://github.com/penpot/penpot-ai-kit","licenseExpectation":"CC-BY-4.0","revision":null,"status":"candidate","requires":[],"optional":[],"purpose":"Optional attributable skill content; never automatically execute"},
+    {"id":"openpencil","kind":"upstream","url":"https://github.com/open-pencil/open-pencil","licenseExpectation":"MIT","revision":null,"status":"candidate","requires":[],"optional":[],"purpose":"Optional headless visual node editor and file interoperability"},
+    {"id":"onlook","kind":"upstream","url":"https://github.com/onlook-dev/onlook","licenseExpectation":"Apache-2.0","revision":null,"status":"candidate","requires":[],"optional":[],"purpose":"Optional React/Tailwind visual source editor"},
+    {"id":"agent-skills","kind":"upstream","url":"https://github.com/agentskills/agentskills","licenseExpectation":"verify at import","revision":null,"status":"candidate","requires":[],"optional":[],"purpose":"Portable SKILL.md format specification"},
+    {"id":"dtcg","kind":"upstream","url":"https://github.com/design-tokens/community-group","licenseExpectation":"verify applicable report and content terms","revision":null,"status":"candidate","requires":[],"optional":[],"purpose":"Design token exchange format; not another source authority"}
+  ],
+  "dependents": [
+    {"id":"cortex-studio","repository":"c-848263","status":"planned","requires":["cortex"],"acceptance":"Existing Studio preview, design diff, approved skill, receipt"},
+    {"id":"portal","repository":"www.aifreedomtrust.com","status":"planned","requires":["forge","spectrum"],"acceptance":"Responsive and accessible Living Spectrum parity without changing deployments"},
+    {"id":"booksmith","repository":"booksmith-ai","status":"planned","requires":["forge","os-uxi"],"acceptance":"Disposable Booksmith design fixture and existing library source preserved"},
+    {"id":"mobox","repository":"mobox","status":"planned","requires":["forge","os-uxi","runtime"],"acceptance":"Existing read-only UXI surface preserved; live verification"},
+    {"id":"aetherion-android","repository":"AIFT-Runtime","status":"planned","requires":["forge","runtime"],"acceptance":"APK and physical ARM64 accessibility and parity evidence"},
+    {"id":"biozoe","repository":"biozone-harmony-boost","status":"planned","requires":["forge","spectrum"],"acceptance":"Presentation-only parity; no monetary mutation"},
+    {"id":"sovereign-cloud","repository":null,"status":"owner-reconciliation-required","requires":["forge","os-uxi"],"acceptance":"Resolve exact repo and authorized client/identity integration first"},
+    {"id":"aetherpost","repository":null,"status":"owner-reconciliation-required","requires":["forge","os-uxi"],"acceptance":"Resolve exact repo/service owner; preserve mail and auth contracts"},
+    {"id":"openmontage","repository":"OpenMontage","status":"planned","requires":["forge"],"acceptance":"Separate optional multimedia profile and AGPL review before integration"},
+    {"id":"tree-of-life","repository":"c-848263","status":"planned","requires":["cortex","spectrum"],"acceptance":"Existing DreamWeaver engine; accessible non-3D alternative, reduced motion and performance"}
+  ]
+}
