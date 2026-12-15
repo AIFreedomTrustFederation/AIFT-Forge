@@ -76,6 +76,21 @@ npm run living-genome:check
 
 The build is byte-identical on a clean rebuild; verification extracts the archive, checks archive/manifest digests, validates the dependency closure, rejects forbidden private-record keys, and re-checks pinned source digests offline. The package is a draft evidence bundle, not a runtime executor or production deployment; no private records, credentials, administrative permissions, or monetary balances are included.
 
+### Living Genome installation circuit (V88 P0)
+
+`tools/living-genome/` is an installation orchestrator for the canonical archive, not a package manager or registry. It installs the actual Forge bytes into a target, keeps each verified revision in `history/`, and supports update, rollback, recovery, and read-only discovery:
+
+```bash
+npm run living-genome:install
+npm run living-genome:discover
+node tools/living-genome/cli.mjs update --target ./living-genome-install \
+  --archive <verified-archive> --metadata <verified-metadata>
+node tools/living-genome/cli.mjs rollback --target ./living-genome-install --to <manifest-sha256>
+node tools/living-genome/cli.mjs recover --target ./living-genome-install
+```
+
+Installation verifies the archive/manifest before writing; the target contains `current/`, `history/<manifest-sha256>/`, and `INSTALL.json`. Recovery uses retained archive bytes and re-verifies them before replacing `current/`. The installer only handles public package content; it never restores credentials, authorizations, administrative permissions, or monetary state. The canonical archive remains `52ce1aa2c71b9e5fca0077c60671d68e37844e6c7ed8b832585c3e7b1e69fef8`; these tools are outside the package manifest and do not change it.
+
 ## Book III — SOP-ALOHA-001 in the Forge
 
 The Federation loop is:

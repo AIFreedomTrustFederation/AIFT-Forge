@@ -7,7 +7,7 @@
   "scripts": {
     "qa:local": "npm run lint && npm run typecheck && npm run test && npm run build",
     "lint": "eslint .",
-    "test": "vitest run --passWithNoTests && node --test tests/provider-registry.check.mjs && node --test tests/ci-commit-binding.check.mjs && node --test tests/public-artifact-preflight.check.mjs && node --test packages/living-genome/test/*.test.mjs",
+    "test": "vitest run --passWithNoTests && node --test tests/provider-registry.check.mjs && node --test tests/ci-commit-binding.check.mjs && node --test tests/public-artifact-preflight.check.mjs && node --test packages/living-genome/test/*.test.mjs && node --test tools/living-genome/test/*.test.mjs",
     "typecheck": "tsc --noEmit -p apps/product-web/tsconfig.package-store.json",
     "build": "node scripts/aift-build-check.mjs",
     "deps:doctor": "node scripts/aift-termux-doctor.mjs",
@@ -17,7 +17,9 @@
     "living-genome:build": "node packages/living-genome/src/cli.mjs build",
     "living-genome:verify": "node packages/living-genome/src/cli.mjs verify",
     "living-genome:check": "node packages/living-genome/src/cli.mjs check",
-    "living-genome:test": "node --test packages/living-genome/test/*.test.mjs"
+    "living-genome:install": "node tools/living-genome/cli.mjs install --target ./living-genome-install --archive packages/living-genome/dist/aift-living-genome-0.1.0.tar.gz --metadata packages/living-genome/dist/aift-living-genome-0.1.0.package.json",
+    "living-genome:discover": "node tools/living-genome/cli.mjs discover --target ./living-genome-install",
+    "living-genome:test": "node --test packages/living-genome/test/*.test.mjs tools/living-genome/test/*.test.mjs"
   },
   "devDependencies": {
     "eslint": "^9.0.0",
