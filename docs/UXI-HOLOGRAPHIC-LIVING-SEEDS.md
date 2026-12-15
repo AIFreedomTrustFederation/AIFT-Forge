@@ -164,3 +164,39 @@ Acceptance evidence: exact repo/base/head, package/source hashes, schema version
 A module becomes a usable holographic UXI seed only after it can inherit the verified parent structure, run or degrade honestly from a local dependency closure, retain a sovereign identity, accept scoped version offers, and recover a byte-identical permitted artifact without the original producer. It can generate a verified local variation without modifying the parent, and a consumer can independently decide whether to adopt that variation. An aesthetic expression, shared manifest, hash or replication receipt alone is not evidence of a running decentralized system.
 
 No central design-service dependency, no blanket data replication, no custody or balance transfer, no installation by discovery, no autonomous expansion of authority, no fabricated status. The Federation inherits relationship, structure and independently verifiable evidence, not surveillance or automatically imposed control.
+
+
+## 9. HFS-08 — Aetherion Federated Intelligence Fabric
+
+**Status: proposed HFS-001 integration profile; executable acceptance NOT RUN.** Extend HLS-3 through HLS-8 without creating another runtime, model registry, identity authority or execution broker. Aetherion is the native intelligence layer; a Living Seed inherits interfaces and verified public knowledge, not private memory, credentials or authority.
+
+### Intelligence anatomy and routing
+
+Separate model weights/tokenizers and licenses, Living Genome knowledge projections, admitted AIFT-Skills, private local memory, and execution authority. Each has independent versioning, admission, retention and revocation. Pin model and tokenizer digests, runtime compatibility, quantization, resource bounds, provenance and redistribution permission. A seed carries references and optional platform-specific closure, not all weights.
+
+Use the existing Aetherion local inference server, model registry and gateway interfaces after exact-head discovery; the previously observed local OpenAI-compatible /v1 endpoint is an integration candidate, not proof of current availability. Prefer local inference; explicitly authorized peer inference is an optional fallback with disclosure consent, authenticated peer identity, scoped payloads, timeouts, quotas and cancellation. Collective inference means independent scoped reasoning and evidence comparison, not shared private memory, automatic consensus or mandatory distributed tensor execution. No silent cloud fallback. Core verification and recovery remain independent of inference.
+
+### Repository integration and dependencies
+
+| Owner | Responsibility |
+|---|---|
+| AIFT-Runtime / Aetherion | Reconcile actual model registry, local inference and gateway APIs; adapters, resource admission, streaming and cancellation; offline and mobile profiles. |
+| AIFT-Genesis | Living Genome knowledge projection and reviewed schema extensions; immutable source lineage and public/private separation. |
+| AIFT-OS / Monolithic0de | Native module lifecycle, identity-bound capability checks, leases, fencing, transaction grants, durable journals and receipts; no model-issued grants. |
+| AIFT-Skills | Reviewed skill manifests, scoped tool permissions, source pins and explicit admission; retrieved instructions are untrusted data. |
+| AIFT-Forge | Deterministic packaging, dependency closure, licenses, verified recovery and developer integration documentation. |
+| Existing Sovereign Node owners | Authenticated peer discovery, scoped inference offers, resource limits, transport and persistent recovery. |
+| Biozoe / Circleunchain / FractalCoin owners | Nonmonetary contribution receipts for independently observed compute/storage; no minting, balances, pricing or entitlement. |
+| Mysterion Cortex and application owners | Native UXI for local/peer mode, evidence, consent, cancellation, degraded status and human authorization; no duplicate orchestration engine. |
+
+Conceptual flow: user request -> local policy and context selection -> verified model/provider selection -> local or explicitly authorized peer inference -> attributed answer or typed action proposal -> existing independent authorization and transaction boundary -> observed receipt. A model answer is never evidence of execution. Private prompts, retrieval results, hidden reasoning, credentials and raw memory must not enter public circulation. Expose concise decision summaries, sources and actual tool receipts instead.
+
+### Incremental implementation and acceptance
+
+1. Inventory existing exact-head model/gateway/registry, Living Genome, Skills, node and Monolithic0de interfaces; record dependencies and dependents, licenses and gaps. Reuse before implementing. Publish interface mappings and negative test vectors under existing schema owners.
+2. Demonstrate local offline inference against a pinned model and approved public knowledge fixture, with attributable retrieval and honest unavailable state. Test missing/tampered model, incompatible tokenizer, insufficient RAM/storage, cancellation and restart. Do not require inference for artifact verification.
+3. Extend the existing three-node loss-of-origin experiment with scoped peer inference and independently verified public knowledge recovery. Disable origin and external providers; prove authorized peer fallback, refusal without consent, no private sentinel leakage, bounded timeout and honest failure when peers are unavailable. Distinguish same-host processes from independent physical devices.
+4. Test collective inference with conflicting and malicious peer answers, prompt injection, stale evidence and fabricated receipts. Preserve dissent and provenance; do not equate agreement with truth. Test unauthorized tool calls, expired/revoked grants, replay, wrong scope and crash recovery against actual native authorization boundaries.
+5. Verify nonmonetary resource receipts against actual observed work, deduplicate retries and reject self-attested or forged contributions. Keep monetary activation disabled. Publish exact source/model/artifact digests, policy scope, actual results, independent verifier and receipt readback; never publish private prompts or keys.
+
+Coordinate claims through existing engineering ledgers #82, #98 and UXI #122. Agents must reconcile live heads, acquire existing scoped leases, integrate rather than duplicate, commit incremental work and publish exact-head evidence for independent review. No production commissioning, physical acceptance, autonomous training, monetary activation or completed interoperability is asserted by this documentation.
