@@ -1,0 +1,54 @@
+{
+  "schema": "aift.living-genome.package-metadata.v1",
+  "packageId": "aift.living-genome",
+  "version": "0.1.0",
+  "archive": {
+    "path": "dist/aift-living-genome-0.1.0.tar.gz",
+    "sha256": "52ce1aa2c71b9e5fca0077c60671d68e37844e6c7ed8b832585c3e7b1e69fef8",
+    "bytes": 116790
+  },
+  "manifest": {
+    "path": "MANIFEST.json",
+    "sha256": "7d7e17b216c71268dbbe4f97243b14e1e57b21d5c7cbe76cebf6a38577a8e375",
+    "entryCount": 22
+  },
+  "source": {
+    "flightPaper": {
+      "repository": "https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust",
+      "commit": "39070879a32ed6164a302462f30fa39a1eea2107",
+      "manifestPath": "sources/flight-paper/manifests/aetherion.flight-paper.json",
+      "manifestSha256": "ee4687475463086881bf8e6254e9a0a617da68e9e73ced0d77ab379032f1e83f",
+      "projectionPath": "sources/flight-paper/manifests/aetherion.flight-paper.projection.json",
+      "projectionSha256": "9a131837b76121074edf411210df1442ecc0ab6fe434a7f4b53715ef35a66f8e",
+      "documentId": "aift.flight-paper.aetherion",
+      "edition": "Second Genesis",
+      "status": "living-research-manuscript",
+      "chapterCount": 24,
+      "claimCount": 10
+    },
+    "genesis": {
+      "repository": "https://github.com/AIFreedomTrustFederation/AIFT-Genesis",
+      "commit": "b8f3eb2b4d5b9d008fa95afd79a2d705f9826929",
+      "livingGenomePath": "sources/genesis/manifests/living-genome.manifest.json",
+      "livingGenomeSha256": "6629961f138e5b2c3e3dbcb6675cd1a336473c9e7304951e566b101f0020b7f7",
+      "treePath": "sources/genesis/manifests/tree.manifest.json",
+      "treeSha256": "4cf51923ef9c7d62afbfbdc818692237b9b3498fbd7954ebcb1782d088d3b4f3",
+      "atlasPath": "sources/genesis/manifests/living-atlas.manifest.json",
+      "atlasSha256": "4d6e563c4a1d7beffb1d2c7d3026e133ca4ebec336fd041d77bc3284d03117b3",
+      "projectionCommit": "39070879a32ed6164a302462f30fa39a1eea2107"
+    },
+    "forge": {
+      "repository": "https://github.com/AIFreedomTrustFederation/AIFT-Forge",
+      "commit": "2d43b6c22b478a7e5a578226bc09f41a2e454d8f",
+      "build": "packages/living-genome/src/build.mjs"
+    }
+  },
+  "authority": {
+    "ratifiedAmendment": false,
+    "executionAuthorized": false,
+    "monetaryActivation": false,
+    "productionCertified": false
+  },
+  "builtBy": "packages/living-genome/src/build.mjs",
+  "deterministic": true
+}
