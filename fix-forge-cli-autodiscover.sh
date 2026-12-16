@@ -1,4 +1,4 @@
-#!/data/data/com.termux/files/usr/bin/bash
+#!/usr/bin/env bash
 set -e
 
 echo "🧭 Rebuilding Forge CLI with automatic command discovery"
@@ -83,7 +83,7 @@ chmod +x packages/forge-core/src/cli/index.mjs
 mkdir -p "$HOME/.local/bin"
 
 cat > "$HOME/.local/bin/aift-forge" <<'WRAP'
-#!/data/data/com.termux/files/usr/bin/bash
+#!/usr/bin/env bash
 exec "$HOME/Projects/AIFT/AIFT-Forge/packages/forge-core/src/cli/index.mjs" "$@"
 WRAP
 

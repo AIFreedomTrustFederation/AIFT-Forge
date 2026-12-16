@@ -3,11 +3,12 @@
   "name": "AIFT-Forge",
   "layer": "forge",
   "role": "technical coordination core, repo/build/package/agent orchestration",
-  "workspacePath": "/data/data/com.termux/files/home/AIFT/AIFT-Forge",
+  "workspacePath": "${AIFT_WORKSPACE}/AIFT-Forge",
   "federation": {
     "workspace": "AIFT",
-    "controlPlane": "/data/data/com.termux/files/home/AIFT/aift-os.sh",
-    "manifest": "/data/data/com.termux/files/home/AIFT/manifests/workspace.json"
+    "controlPlane": "${AIFT_WORKSPACE}/aift-os.sh",
+    "manifest": "${AIFT_WORKSPACE}/manifests/workspace.json",
+    "workspaceDefault": "$HOME/AIFT"
   },
   "commands": {
     "status": "git status --short",
@@ -19,5 +20,83 @@
     "inspectable": true,
     "sovereignByDefault": true,
     "aiBehindProviderInterfaces": true
+  },
+  "module": {
+    "id": "federation:module:aift.forge",
+    "kind": "build-orchestration",
+    "revision": {
+      "binding": "exact-git-head",
+      "recordedBy": "AIFT-OS registry observed_head; acceptance receipts name the exact head they tested"
+    },
+    "provides": [
+      "federation:capability:aift.forge.package.verify",
+      "federation:capability:aift.forge.provider-registry"
+    ],
+    "requires": [
+      "federation:capability:aift.genesis.living-genome.read"
+    ],
+    "dependencies": {
+      "native": [
+        "federation:module:aift.genesis"
+      ],
+      "external": [
+        {
+          "name": "npm registry",
+          "kind": "package-registry",
+          "purpose": "dependency install (lockfile pinned)",
+          "required": true
+        },
+        {
+          "name": "GitHub Actions",
+          "kind": "ci",
+          "purpose": "hosted verification; the same gates run locally",
+          "required": false
+        }
+      ]
+    },
+    "lifecycle": {
+      "install": "npm ci --ignore-scripts",
+      "lint": "npm run lint",
+      "typecheck": "npm run typecheck",
+      "test": "npm run test",
+      "build": "npm run build",
+      "verify": "npm run qa:local"
+    },
+    "resources": {
+      "runtimes": [
+        {
+          "name": "node",
+          "version": ">=22"
+        }
+      ],
+      "network": "install-only",
+      "secrets": [],
+      "permissions": []
+    },
+    "offline": {
+      "operable": "full",
+      "detail": "Root profile is Termux-safe; after install every gate is local. The separate pnpm workspace is not part of this profile."
+    },
+    "recovery": {
+      "source": "Re-clone the default branch from GitHub or any federation git mirror; all source is in git.",
+      "verifyAfterRestore": "lifecycle.verify"
+    },
+    "acceptance": {
+      "gates": [
+        {
+          "id": "verify",
+          "command": "lifecycle.verify",
+          "kind": "executable"
+        }
+      ],
+      "ledger": "AIFT-OS:registry/acceptance-baseline.json",
+      "classification": [
+        "verified",
+        "partial",
+        "failed",
+        "unverified"
+      ]
+    },
+    "visibility": "public"
   }
 }

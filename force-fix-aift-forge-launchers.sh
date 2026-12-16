@@ -1,4 +1,4 @@
-#!/data/data/com.termux/files/usr/bin/bash
+#!/usr/bin/env bash
 set -e
 
 AIFT_FORGE="$HOME/Projects/AIFT/AIFT-Forge"
@@ -29,7 +29,7 @@ rm -f "$GLOBAL_FORGE"
 
 echo "🧱 Writing repo launcher: $LOCAL_FORGE"
 cat > "$LOCAL_FORGE" <<WRAPPER
-#!/data/data/com.termux/files/usr/bin/bash
+#!/usr/bin/env bash
 set -e
 cd "$AIFT_FORGE"
 exec node "$CLI_ENTRY" "\$@"
@@ -39,7 +39,7 @@ chmod +x "$LOCAL_FORGE"
 
 echo "🌐 Writing global launcher: $GLOBAL_FORGE"
 cat > "$GLOBAL_FORGE" <<WRAPPER
-#!/data/data/com.termux/files/usr/bin/bash
+#!/usr/bin/env bash
 set -e
 exec "$LOCAL_FORGE" "\$@"
 WRAPPER

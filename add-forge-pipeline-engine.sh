@@ -1,4 +1,4 @@
-#!/data/data/com.termux/files/usr/bin/bash
+#!/usr/bin/env bash
 set -e
 
 echo "🏗️ Adding Forge engineering pipeline"
@@ -342,7 +342,7 @@ if 'case "pipeline":' not in text:
 cd ~/Projects/AIFT/AIFT-Forge
 
 cat > add-forge-pipeline-engine.sh <<'EOF'
-#!/data/data/com.termux/files/usr/bin/bash
+#!/usr/bin/env bash
 set -e
 
 echo "🏗️ Adding Forge engineering pipeline"

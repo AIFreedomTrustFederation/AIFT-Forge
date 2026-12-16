@@ -1,4 +1,4 @@
-#!/data/data/com.termux/files/usr/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 
 echo "🌐 AIFT-Forge Phase 7: Federation Synchronization Foundation"

@@ -1,4 +1,4 @@
-#!/data/data/com.termux/files/usr/bin/bash
+#!/usr/bin/env bash
 set -e
 
 echo "🔥 Installing Forge Core CLI foundation inside AIFT-Forge"
@@ -210,7 +210,7 @@ JS
 chmod +x packages/forge-core/src/cli/index.mjs
 
 cat > scripts/forge <<'SH'
-#!/data/data/com.termux/files/usr/bin/bash
+#!/usr/bin/env bash
 set -e
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
