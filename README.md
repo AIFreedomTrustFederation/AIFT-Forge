@@ -104,7 +104,7 @@ npm run build
 
 ### Verification coverage caveat (current implementation)
 
-The root `typecheck` command runs the lockfile-pinned TypeScript compiler on the product-web package store and its imported types, using the app's strict compiler settings. The root `build` command prints the Android/Termux profile status. It produces no build artifacts. The test command runs Vitest with `--passWithNoTests` and invokes the mandatory provider-registry and commit-binding checks separately.
+The root `typecheck` command runs the lockfile-pinned TypeScript compiler on the product-web package store and its imported types, using the app's strict compiler settings. The root `build` command is an Android/Termux-safe gate that fails on any error: it compiles every tracked JavaScript module with `node --check`, parses every tracked JSON document, and rebuilds the Living Genome package to confirm the committed archive is reproducible. It writes no build artifacts to the checkout. The test command runs Vitest with `--passWithNoTests` and invokes the mandatory provider-registry and commit-binding checks separately.
 
 **Federation manifest versus hosted QA:** [`aift.repo.json`](aift.repo.json) delegates verification to mandatory `npm run qa:local`, the same lint/typecheck/test/build chain declared in [`package.json`](package.json). A missing stage now fails rather than silently skipping. Provision dependencies first with `npm ci --ignore-scripts`. This command does not install dependencies, certify a clean checkout, exercise native installers, or replace the [hosted Local QA workflow](.github/workflows/qa.yml). See the [command contract](docs/COMMAND-CONTRACT.md).
 

@@ -1,4 +1,4 @@
-#!/data/data/com.termux/files/usr/bin/bash
+#!/usr/bin/env bash
 set -e
 
 AIFT_FORGE="$HOME/Projects/AIFT/AIFT-Forge"
@@ -16,7 +16,7 @@ fi
 mkdir -p "$GLOBAL_BIN"
 
 cat > "$GLOBAL_BIN/aift-forge" <<WRAPPER
-#!/data/data/com.termux/files/usr/bin/bash
+#!/usr/bin/env bash
 exec "$AIFT_FORGE/scripts/forge" "\$@"
 WRAPPER
 

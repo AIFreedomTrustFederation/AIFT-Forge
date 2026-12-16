@@ -1,6 +1,6 @@
 {
   "repo": "AIFT-Forge",
-  "path": "/data/data/com.termux/files/home/AIFT/AIFT-Forge",
+  "path": "${AIFT_WORKSPACE}/AIFT-Forge",
   "capabilities": [
     {
       "name": "status",

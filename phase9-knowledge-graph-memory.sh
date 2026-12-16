@@ -1,4 +1,4 @@
-#!/data/data/com.termux/files/usr/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 
 echo "🧬 AIFT-Forge Phase 9: Distributed Knowledge Graph and Semantic Memory"
