@@ -9,6 +9,41 @@ export const DEFAULT_ATLAS_MANIFEST_URL =
 export const DEFAULT_GENESIS_BASE_URL =
   "https://github.com/AIFreedomTrustFederation/AIFT-Genesis/blob/main/";
 
+const SAFE_LINK_PROTOCOLS = new Set(["http:", "https:"]);
+
+/**
+ * Resolve a manifest-supplied URL for a clickable source link.
+ *
+ * Only http: and https: survive. Relative URLs are resolved against the
+ * provided http(s) base; dangerous schemes, local files, data/blob/blob-like
+ * URLs, and values containing control characters fail closed to null.
+ */
+export function resolveSafeLink(raw, base = DEFAULT_GENESIS_BASE_URL) {
+  if (typeof raw !== "string") return null;
+  const value = raw.trim();
+  if (!value) return null;
+  if (/[\u0000-\u001f\u007f]/.test(value)) return null;
+  try {
+    const url = new URL(value, base);
+    if (!SAFE_LINK_PROTOCOLS.has(url.protocol)) return null;
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Normalize an Atlas entity link for rendering.
+ *
+ * Returns the safe href or marks the entry blocked. The renderer must not
+ * assign a null href to an anchor.
+ */
+export function safeAtlasLink(entry, base = DEFAULT_GENESIS_BASE_URL) {
+  const label = entry?.label || entry?.uri || "";
+  const href = resolveSafeLink(entry?.uri, base);
+  return { label, href, blocked: !href && Boolean(entry?.uri) };
+}
+
 const DOMAIN_LABELS = {
   "metaphysical-doctrinal": "Energence",
   physical: "Physical",
@@ -432,7 +467,7 @@ export function getNodeDetail(
     outgoing,
     sources: node.sourceObjects,
     canonicalUrl: node.canonicalUri
-      ? new URL(node.canonicalUri, genesisBaseUrl).href
+      ? resolveSafeLink(node.canonicalUri, genesisBaseUrl)
       : null,
     epistemicDefinition: node.epistemicDefinition || null,
   };
@@ -452,7 +487,7 @@ export function getEdgeDetail(
     sources: edge.sourceObjects,
     sourceUrls: edge.sourceObjects.map((source) => ({
       ...source,
-      href: new URL(source.uri || "", genesisBaseUrl).href,
+      href: resolveSafeLink(source.uri || "", genesisBaseUrl),
     })),
     epistemicDefinition: edge.epistemicDefinition || null,
   };
@@ -1366,9 +1401,16 @@ function renderAtlasEntityDetail(panel, doc, entity, mapping, genesisBaseUrl) {
   const links = doc.createElement("div");
   links.className = "aift-tree-explorer__links";
   (entity.links || []).forEach((entry) => {
+    const safe = safeAtlasLink(entry, genesisBaseUrl);
     const link = doc.createElement("a");
-    link.href = entry.uri;
-    link.textContent = entry.label || entry.uri;
+    if (safe.href) {
+      link.href = safe.href;
+      link.textContent = safe.label;
+    } else {
+      link.className = "aift-tree-explorer__link is-blocked";
+      link.textContent = `${safe.label || "Link"} (unsafe link blocked)`;
+      link.setAttribute("aria-label", link.textContent);
+    }
     links.append(link);
   });
 
@@ -1432,11 +1474,12 @@ function renderNodeDetail(
 
   const atlasBridge = renderAtlasBridge(doc, node, atlasSummary);
   const sourceList = renderSourceList(doc, sources, genesisBaseUrl);
+  const canonicalHref = resolveSafeLink(canonicalUrl, genesisBaseUrl);
   const links = doc.createElement("div");
   links.className = "aift-tree-explorer__links";
-  if (canonicalUrl) {
+  if (canonicalHref) {
     const canonical = doc.createElement("a");
-    canonical.href = canonicalUrl;
+    canonical.href = canonicalHref;
     canonical.textContent = "Canonical document";
     links.append(canonical);
   }
@@ -1520,9 +1563,15 @@ function renderSourceList(doc, sources, genesisBaseUrl) {
     list.append(empty);
   } else {
     sources.forEach((source) => {
+      const href = resolveSafeLink(source.uri || "", genesisBaseUrl);
       const link = doc.createElement("a");
-      link.href = new URL(source.uri || "", genesisBaseUrl).href;
-      link.textContent = source.label || source.id;
+      if (href) {
+        link.href = href;
+        link.textContent = source.label || source.id;
+      } else {
+        link.className = "aift-tree-explorer__source is-blocked";
+        link.textContent = `${source.label || source.id} (unsafe source link blocked)`;
+      }
       list.append(link);
     });
   }
