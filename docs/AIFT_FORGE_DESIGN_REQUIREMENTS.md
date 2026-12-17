@@ -4,6 +4,8 @@ AIFT Forge should feel familiar to users of mature repository platforms while re
 
 This document describes required product surfaces, buttons, navigation, and interaction patterns for the installable app and future web relay.
 
+For the proposed local-first module inheritance, peer restoration and nonmonetary Fractal Memory architecture, see [UXI-HLS-001 — Holographic Living Seeds](UXI-HOLOGRAPHIC-LIVING-SEEDS.md). This extends the existing UXI and Living Genome work without creating another runtime; the architecture and three-node acceptance plan are not a production readiness claim.
+
 ## Core product surfaces
 
 AIFT Forge must provide these primary areas:
