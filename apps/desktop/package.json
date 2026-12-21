@@ -12,7 +12,7 @@
     "electron": "^42.11.18"
   },
   "devDependencies": {
-    "electron-builder": "^26.0.0"
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "org.aifreedomtrust.aiftcloud",
