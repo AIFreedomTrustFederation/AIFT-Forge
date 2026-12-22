@@ -1,0 +1,2 @@
+# Eternal Now research primitives
+AETH-QNT-004. Isolated standard-library Go module; no production integration or authority. See ../../docs/eternal-now-research-primitives.md. Run `gofmt -w *.go` then `go test -v ./...` here. Equivalent locally formatted prototype passed TestWord, TestPhase and TestFidelity on Go 1.23.2 linux/amd64; published revision requires independent readback and testing. Phase is finite-precision; fidelity is pure-state squared overlap. No physical quantum protection claim.
