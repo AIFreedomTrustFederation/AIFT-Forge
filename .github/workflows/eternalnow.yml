@@ -1,0 +1,34 @@
+name: Eternal Now Go acceptance
+on:
+  pull_request:
+    paths:
+      - 'research/eternalnow/**'
+      - '.github/workflows/eternalnow.yml'
+  push:
+    branches: [research/eternal-now-toroidal-20261222]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: research/eternalnow
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - name: Exact revision and native acceptance
+        env:
+          GOTOOLCHAIN: local
+          GOPROXY: 'off'
+        run: |
+          git rev-parse HEAD
+          go version
+          go test -count=1 -race ./...
+          go vet ./...

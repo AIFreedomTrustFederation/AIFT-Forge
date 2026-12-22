@@ -1,0 +1,6 @@
+# AETH-QNT-005.2 harmonic composition
+Research candidate. H/hbar=(hx X+hy Y+hz Z)/2, each h a bounded-count sum of cosine tones. Krystal modulation multiplies the drive by 2^(a sin(omega t)), 0<=a<=1. Golden ratio is an optional frequency ratio, not a required physical law. Midpoint frozen-Hamiltonian exponential gives an exactly unitary step in exact arithmetic; time-discretization error must be measured by step refinement. State updates are atomic on error, bounded by 2^24 amplitude visits and 100000 steps. Tests cover analytic X rotation, quasiperiodic normalization and rollback. No tests executed in publication session; independent exact-revision testing required. Next: matched-budget periodic/random/quasiperiodic controls, noise and multi-qubit interactions. No reproduction of the ten-ion experiment yet. Geometry and harmonic labels do not imply protection.
+
+
+## Multiscale synthesis acceptance
+Reuse existing temporal, geometric, lattice and drive primitives. Compare schedules at fixed graph, duration, noise and RMS control budget before varying topology. For topology comparisons additionally report node count, edge count, coupling budget and computational cost. Sacred geometry is a mathematical design hypothesis, not evidence of physical advantage.
