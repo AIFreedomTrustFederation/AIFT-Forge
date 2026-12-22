@@ -1,0 +1,17 @@
+package eternalnow
+import("errors";"math";"math/rand")
+type Experiment struct { Graph Graph; Steps, Trials int; DT, Coupling, Noise float64; Seed int64; Schedule string }
+type Result struct { MeanFidelity, StdError, MeanX float64; Trials int }
+func RunExperiment(c Experiment)(Result,error){
+ var out Result
+ g,e:=NewGraph(c.Graph.N,c.Graph.Edges);if e!=nil{return out,e}
+ if c.Steps<1||c.Steps>1024||c.Trials<2||c.Trials>1024||!finite(c.DT)||c.DT<=0||!finite(c.Coupling)||!finite(c.Noise)||c.Noise<0||c.Noise>1{return out,errors.New("invalid experiment")}
+ work:=int64(c.Steps)*int64(c.Trials+1)*int64(1<<g.N)*int64(len(g.Edges)+g.N+1)
+ if work>1<<27{return out,errors.New("experiment work budget")}
+ word:="";switch c.Schedule{case "periodic","random","krystal":case "fibonacci":for n:=0;n<20;n++{word,e=FibonacciWord(n);if e!=nil{return out,e};if len(word)>=c.Steps{break}};default:return out,errors.New("unknown schedule")}
+ schedule:=make([]bool,c.Steps);rng:=rand.New(rand.NewSource(c.Seed));for k:=range schedule{switch c.Schedule{case "periodic":schedule[k]=k%2==0;case "random":schedule[k]=rng.Intn(2)==0;case "fibonacci":schedule[k]=word[k]=='A';case "krystal":schedule[k]=true}}
+ run:=func(noisy bool,seed int64)(*State,error){s,e:=NewState(g.N);if e!=nil{return nil,e};for q:=0;q<g.N;q++{if e=s.Apply(q,Hadamard());e!=nil{return nil,e}};r:=rand.New(rand.NewSource(seed));for k,a:=range schedule{sign:=1.;if !a{sign=-1};amp:=1.;if c.Schedule=="krystal"{amp,e=BreathingRadius(1,.5,float64(k)*c.DT);if e!=nil{return nil,e}};d:=Drive{X:[]Tone{{Amplitude:sign*amp}}};gate,e:=d.Gate(0,c.DT);if e!=nil{return nil,e};if e=s.Apply(0,gate);e!=nil{return nil,e};if e=s.Ising(g,c.Coupling,c.DT);e!=nil{return nil,e};if noisy{if e=s.PhaseFlipTrajectory(c.Noise,r.Int63());e!=nil{return nil,e}}};return s,nil}
+ ideal,e:=run(false,0);if e!=nil{return out,e};target:=ideal.Amplitudes();var m,m2,x float64
+ for i:=0;i<c.Trials;i++{s,e:=run(true,rng.Int63());if e!=nil{return Result{},e};f,e:=Fidelity(target,s.Amplitudes());if e!=nil{return Result{},e};v,e:=s.XExpectation(0);if e!=nil{return Result{},e};delta:=f-m;m+=delta/float64(i+1);m2+=delta*(f-m);x+=v}
+ return Result{m,math.Sqrt(math.Max(0,m2)/float64(c.Trials-1)/float64(c.Trials)),x/float64(c.Trials),c.Trials},nil
+}
