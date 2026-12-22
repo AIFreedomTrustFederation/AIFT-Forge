@@ -1,0 +1,14 @@
+{
+  "schema": "aift.uxi.integration.v1",
+  "repository": "AIFT-Forge",
+  "role": "reusable-design-tooling",
+  "sources": [
+    {
+      "id": "forge.uxi.design-inventory",
+      "kind": "json",
+      "path": "packages/uxi-integration/inventory.json",
+      "description": "Read-only proposed design dependency and dependent inventory; no runtime execution or production authority.",
+      "status": "detected"
+    }
+  ]
+}
