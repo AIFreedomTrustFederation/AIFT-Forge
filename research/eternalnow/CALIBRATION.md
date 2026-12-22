@@ -3,4 +3,4 @@ RMS-normalized schedules share integrated squared amplitude steps*dt (a control-
 
 
 ## Paired comparison
-CompareSchedules reuses the same experiment parameters and seed for both schedules. Differences are A minus B for each trial. The reported 95% intervals use a normal approximation; small-sample Student-t intervals, multiple-comparison corrections and independent seed replication remain acceptance work. No physical energy or quantum advantage is established.
+CompareSchedules reuses the same experiment parameters and seed for both schedules. Differences are A minus B for each trial. The reported 95% intervals use tabulated Student-t critical values, conservatively rounded by degrees-of-freedom buckets above 30. Coverage assumes suitable independent paired differences; multiple-comparison corrections and independent seed replication remain acceptance work. No physical energy or quantum advantage is established.
