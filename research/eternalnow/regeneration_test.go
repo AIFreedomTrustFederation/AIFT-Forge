@@ -13,3 +13,7 @@ func TestCheckpointReplay(t *testing.T){
 func TestPairedSummary(t *testing.T){
  s,e:=summarizePairs([]float64{.5,.5,.5},[]float64{.25,.25,.25});if e!=nil||s.Mean!=.25||s.StdError!=0||s.Lower95!=.25||s.Upper95!=.25{t.Fatal(s,e)}
 }
+
+func TestSmallSampleInterval(t *testing.T){
+ s,e:=summarizePairs([]float64{0,1},[]float64{0,0});if e!=nil{t.Fatal(e)};if s.Mean!=.5||s.StdError!=.5||s.Upper95<6.85||s.Upper95>6.86{t.Fatal(s)}
+}
