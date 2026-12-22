@@ -1,2 +1,6 @@
 # AETH-QNT-005 state engine
 Native research-only state-vector simulator, little-endian qubit indices, row-major gates, max 20 qubits (16 MiB per vector; atomic evolution copies it). Apply checks finite unitary matrices; CNOT swaps amplitudes; Evolve consumes A/B operations left-to-right and commits only on success. Amplitudes returns a copy. No physical entanglement or error-protection claim. Local formatted prototype: Go 1.23.2 linux/amd64, TestBell, TestReject, TestEvolution passed. Published exact revision and full suite require independent testing. Work budget, noise models, phase manifold and checkpoint formats remain follow-up work. Do not expose as an untrusted service.
+
+
+## Recursive regeneration
+Checkpoint and RestoreCheckpoint encode version, qubit count, big-endian complex amplitudes and SHA-256 digest. Restoration checks exact size, finite values and unit norm. ReplayEvolution uses the existing atomic word engine. A digest is not authentication. Durable storage, authenticated history, rollback protection and authorization must bind existing Qrypt, FractalHub, Monolithic0de and CircleUnchain contracts; these integrations are not yet implemented. Simulator snapshots are not physical quantum state cloning.
