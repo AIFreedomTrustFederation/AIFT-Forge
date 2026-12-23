@@ -14,7 +14,7 @@
     "apk:collect": "node scripts/collect-apk.mjs"
   },
   "dependencies": {
-    "@capacitor/android": "8.4.3",
+    "@capacitor/android": "9.2.0",
     "@capacitor/app": "^9.0.2",
     "@capacitor/core": "8.4.3",
     "@capacitor/device": "^9.0.2",
