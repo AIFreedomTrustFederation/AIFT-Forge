@@ -4,7 +4,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 export const PACKAGE_ID = 'aift.living-genome';
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 export const ARCHIVE_NAME = `aift-living-genome-${VERSION}.tar.gz`;
 export const PACKAGE_METADATA_NAME = `aift-living-genome-${VERSION}.package.json`;
 
@@ -72,6 +72,9 @@ export function buildPackage({ root = process.cwd(), outDir = path.join(root, 'd
       flightPaper: {
         repository: 'https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust',
         commit: readCommit(path.join(packageRoot, 'sources/flight-paper/COMMIT')),
+        manuscriptCommit: readCommit(path.join(packageRoot, 'sources/flight-paper/MANUSCRIPT_COMMIT')),
+        manuscriptPath: 'sources/flight-paper/docs/aetherion-flight-paper-post-quantum-sovereign-network.md',
+        manuscriptSha256: sha256File(path.join(packageRoot, 'sources/flight-paper/docs/aetherion-flight-paper-post-quantum-sovereign-network.md')),
         manifestPath: 'sources/flight-paper/manifests/aetherion.flight-paper.json',
         manifestSha256: sha256File(path.join(packageRoot, 'sources/flight-paper/manifests/aetherion.flight-paper.json')),
         projectionPath: 'sources/flight-paper/manifests/aetherion.flight-paper.projection.json',
@@ -93,10 +96,19 @@ export function buildPackage({ root = process.cwd(), outDir = path.join(root, 'd
         atlasSha256: sha256File(path.join(packageRoot, 'sources/genesis/manifests/living-atlas.manifest.json')),
         projectionCommit: genesisManifest.source.commit,
       },
+      doctrine: {
+        repository: 'https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust',
+        commit: readCommit(path.join(packageRoot, 'sources/doctrine/COMMIT')),
+        ontologyPath: 'sources/doctrine/ONTOLOGY.md',
+        ontologySha256: sha256File(path.join(packageRoot, 'sources/doctrine/ONTOLOGY.md')),
+      },
       forge: {
         repository: 'https://github.com/AIFreedomTrustFederation/AIFT-Forge',
         commit: readCommit(path.join(packageRoot, 'sources/forge/COMMIT')),
+        dependencyCommit: readCommit(path.join(packageRoot, 'sources/forge/COMMIT')),
+        builderBaseCommit: readCommit(path.join(packageRoot, 'sources/forge/BUILDER_BASE_COMMIT')),
         build: 'packages/living-genome/src/build.mjs',
+        builderSha256: sha256File(path.join(packageRoot, 'src/build.mjs')),
       },
     },
     authority: {

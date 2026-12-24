@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -54,7 +55,9 @@ export function verifyPackage({ archivePath, metadataPath } = {}) {
     if (manifest.schema !== 'aift.living-genome.package.v1') fail('unexpected package schema');
     if (manifest.packageId !== 'aift.living-genome' || manifest.version !== VERSION) fail('manifest identity mismatch');
     if (manifest.status !== 'canonical-draft') fail('unexpected package status');
-    if (manifest.authority?.productionCertified !== false || manifest.authority?.monetaryActivation !== false) fail('authority flag must remain false');
+    if (['ratifiedAmendment', 'executionAuthorized', 'monetaryActivation', 'productionCertified'].some(key => manifest.authority?.[key] !== false)) fail('authority flag must remain false');
+    if (!isDeepStrictEqual(packageMetadata.source, manifest.source) || !isDeepStrictEqual(packageMetadata.authority, manifest.authority)) fail('sidecar source or authority mismatch');
+    if (packageMetadata.archive?.bytes !== archiveBytes.length || packageMetadata.manifest?.entryCount !== manifest.entries.length) fail('sidecar size or entry count mismatch');
     checkForbidden(manifest, 'MANIFEST.json');
 
     const entries = new Map(manifest.entries.map((entry) => [entry.path, entry]));
@@ -100,6 +103,28 @@ export function verifyPackage({ archivePath, metadataPath } = {}) {
     if (sha256File(projectionPath) !== manifest.source.flightPaper.projectionSha256) fail('Flight Paper projection digest mismatch');
     if (sha256File(genesisPath) !== manifest.source.genesis.livingGenomeSha256) fail('Genesis Living Genome source digest mismatch');
 
+    const source = manifest.source;
+    const readPin = relative => fs.readFileSync(path.join(staging, relative), 'utf8').trim();
+    const pins = [
+      [source.flightPaper.commit, 'sources/flight-paper/COMMIT'],
+      [source.flightPaper.manuscriptCommit, 'sources/flight-paper/MANUSCRIPT_COMMIT'],
+      [source.genesis.commit, 'sources/genesis/COMMIT'],
+      [source.doctrine.commit, 'sources/doctrine/COMMIT'],
+      [source.forge.commit, 'sources/forge/COMMIT'],
+      [source.forge.dependencyCommit, 'sources/forge/COMMIT'],
+      [source.forge.builderBaseCommit, 'sources/forge/BUILDER_BASE_COMMIT'],
+    ];
+    for (const [pin, relative] of pins) {
+      if (!/^[a-f0-9]{40}$/.test(pin) || pin !== readPin(relative)) fail('source pin mismatch: ' + relative);
+    }
+    if (readJson(path.join(staging, manifest.dependencyManifest)).forgeHead !== source.forge.dependencyCommit) fail('dependency baseline mismatch');
+    for (const [relative, digest] of [
+      [source.flightPaper.manuscriptPath, source.flightPaper.manuscriptSha256],
+      [source.doctrine.ontologyPath, source.doctrine.ontologySha256],
+      ['src/build.mjs', source.forge.builderSha256],
+    ]) {
+      if (!entries.has(relative) || sha256File(path.join(staging, relative)) !== digest) fail('source digest mismatch: ' + relative);
+    }
     return {
       packageId: manifest.packageId,
       version: manifest.version,

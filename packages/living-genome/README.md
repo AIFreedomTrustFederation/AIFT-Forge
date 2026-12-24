@@ -14,8 +14,8 @@ From the AIFT-Forge repository root:
 npm run living-genome:build
 ```
 
-This writes `packages/living-genome/dist/aift-living-genome-0.1.0.tar.gz` and
-`packages/living-genome/dist/aift-living-genome-0.1.0.package.json`. The build
+This writes `packages/living-genome/dist/aift-living-genome-0.1.1.tar.gz` and
+`packages/living-genome/dist/aift-living-genome-0.1.1.package.json`. The build
 is deterministic: fixed source commits, sorted paths, zero mtime/ownership, and
 `gzip -n`.
 
@@ -49,3 +49,16 @@ metadata byte-for-byte.
   therefore does not assert a license grant for their material beyond their
   existing repository terms.
 - No independent acceptance or production authorization is claimed.
+
+## Provenance correction (0.1.1 candidate)
+
+The 0.1.0 archive and sidecar remain intact as historical evidence. The 0.1.1
+candidate binds each upstream source separately: the Flight Paper manuscript
+revision and generated manifest/projection revision, the historical Forge
+dependency baseline and generator base revision plus exact generator digest,
+the Genesis source snapshot, and the CDR-001 ontology revision. Forge's
+`commit` remains a dependency-baseline compatibility field, not a claim about
+the generator revision. Offline verification checks internal pin and digest
+consistency; upstream Git object resolution and byte comparisons are separate
+acceptance evidence. None of these checks grants training rights or confers
+execution, monetary, or production authority.

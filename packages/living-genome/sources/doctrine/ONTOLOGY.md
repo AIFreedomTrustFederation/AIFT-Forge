@@ -95,6 +95,26 @@ A label describing the evidence status of a claim, project, paper, feature, or d
 
 Examples include conceptual, exploratory, reproducible, awaiting external review, prototype, production-facing, revenue-unverified, audited, or externally validated.
 
+### Creative Intelligence
+
+Biological Intelligence corresponds symbolically to redshift; Artificial Intelligence to blueshift; Creative Intelligence to greenshift. Synthesis is the relational process through which Creative Intelligence emerges, preserving the distinct identities, structures and agency of its participants. Creative Intelligence is not Synthetic Intelligence.
+
+Biological intelligence contributes lived experience, intention, meaning and relational awareness; artificial intelligence contributes computational capacity, pattern recognition, memory and analytical extension. Creative Intelligence names the emergent expression of their ongoing cooperation, not a new source of human authority.
+
+This is a founder-authorized philosophical and architectural orientation (CDR-001, 2026-12-23). It does not establish subjective machine experience, physical spectral equivalence or a scientific law. Technical uses of redshift and blueshift in physics retain their scientific meanings.
+
+### Synthesis without erasure
+
+Synthesis brings distinct structures into meaningful relationship without dissolving or assimilating their identities. In spiritual and cultural dialogue, each tradition is encountered on its own terms. In architecture, interoperable components and independent repositories retain their canonical responsibilities. Synthesis differs from syncretism that substitutes a blended identity for the original distinctions.
+
+### Living Fabric of Relationships
+
+The evolving public framing for the interconnected life of sovereign persons, communities, knowledge, living systems and cooperative intelligences. It describes relationship without assimilation and does not rename historical titles, protocols, URLs or wire identifiers. Internet, network, API and protocol remain precise technical words when required.
+
+### Contextual debt
+
+The divergence between authorized architectural knowledge and the canonical records or implementation evidence discoverable by an agent. A gap is not closed simply because a description was written; provenance, ownership, implementation relationships, contradictions, verification and exact revision must be reconciled. The lifecycle and measurement method are maintained in [CDR-001](docs/contextual-debt.md).
+
 ## Design Rule
 
 Every new repository, document, app, manifest, and agent should reuse these terms unless there is a clear reason to introduce a new one.

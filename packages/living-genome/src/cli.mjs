@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildPackage } from './build.mjs';
+import { buildPackage, ARCHIVE_NAME, PACKAGE_METADATA_NAME } from './build.mjs';
 import { verifyPackage } from './verify.mjs';
 
 function parseArgs(argv) {
@@ -29,8 +29,8 @@ if (command === 'build') {
   const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'aift-living-genome-check-'));
   try {
     const result = buildPackage({ outDir: tmp });
-    const committedArchive = path.join('packages/living-genome/dist', 'aift-living-genome-0.1.0.tar.gz');
-    const committedMetadata = path.join('packages/living-genome/dist', 'aift-living-genome-0.1.0.package.json');
+    const committedArchive = path.join('packages/living-genome/dist', ARCHIVE_NAME);
+    const committedMetadata = path.join('packages/living-genome/dist', PACKAGE_METADATA_NAME);
     if (!fs.existsSync(committedArchive) || !fs.existsSync(committedMetadata)) {
       console.error('Committed Living Genome package/dist is missing');
       process.exit(1);

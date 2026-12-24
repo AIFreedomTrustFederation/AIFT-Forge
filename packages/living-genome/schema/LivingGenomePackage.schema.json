@@ -2,37 +2,141 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "AIFT Living Genome Package",
   "type": "object",
-  "required": ["schema", "packageId", "version", "status", "source", "authority", "roots", "entries", "edges"],
+  "required": [
+    "schema",
+    "packageId",
+    "version",
+    "status",
+    "source",
+    "authority",
+    "roots",
+    "entries",
+    "edges",
+    "dependencyManifest",
+    "evidence",
+    "provenance"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schema": {"const": "aift.living-genome.package.v1"},
-    "packageId": {"const": "aift.living-genome"},
-    "version": {"const": "0.1.0"},
-    "kind": {"const": "living-genome-package"},
-    "status": {"enum": ["draft", "canonical-draft", "active", "deprecated"]},
+    "schema": {
+      "const": "aift.living-genome.package.v1"
+    },
+    "packageId": {
+      "const": "aift.living-genome"
+    },
+    "version": {
+      "const": "0.1.1"
+    },
+    "kind": {
+      "const": "living-genome-package"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "canonical-draft",
+        "active",
+        "deprecated"
+      ]
+    },
     "source": {
       "type": "object",
-      "required": ["flightPaper", "genesis", "forge"],
+      "required": [
+        "flightPaper",
+        "genesis",
+        "forge",
+        "doctrine"
+      ],
       "additionalProperties": false,
       "properties": {
-        "flightPaper": {"type": "object"},
-        "genesis": {"type": "object"},
-        "forge": {"type": "object"}
+        "flightPaper": {
+          "type": "object"
+        },
+        "genesis": {
+          "type": "object"
+        },
+        "forge": {
+          "type": "object"
+        },
+        "doctrine": {
+          "type": "object"
+        }
       }
     },
     "authority": {
       "type": "object",
-      "required": ["ratifiedAmendment", "executionAuthorized", "monetaryActivation", "productionCertified"],
+      "required": [
+        "ratifiedAmendment",
+        "executionAuthorized",
+        "monetaryActivation",
+        "productionCertified"
+      ],
       "additionalProperties": false,
       "properties": {
-        "ratifiedAmendment": {"const": false},
-        "executionAuthorized": {"const": false},
-        "monetaryActivation": {"const": false},
-        "productionCertified": {"const": false}
+        "ratifiedAmendment": {
+          "const": false
+        },
+        "executionAuthorized": {
+          "const": false
+        },
+        "monetaryActivation": {
+          "const": false
+        },
+        "productionCertified": {
+          "const": false
+        }
       }
     },
-    "roots": {"type": "array", "items": {"type": "string"}, "minItems": 1},
-    "entries": {"type": "array", "items": {"type": "object"}},
-    "edges": {"type": "array", "items": {"type": "object"}}
+    "roots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "dependencyManifest": {
+      "const": "sources/dependencies/aift-forge-dependencies.json"
+    },
+    "evidence": {
+      "const": "sources/evidence/p0-p1-evidence.json"
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "generator",
+        "deterministic",
+        "sourceDocuments",
+        "note"
+      ],
+      "properties": {
+        "generator": {
+          "const": "packages/living-genome/src/build.mjs"
+        },
+        "deterministic": {
+          "const": true
+        },
+        "sourceDocuments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
   }
 }

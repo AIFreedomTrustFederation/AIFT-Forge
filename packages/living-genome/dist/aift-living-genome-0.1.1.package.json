@@ -1,0 +1,66 @@
+{
+  "schema": "aift.living-genome.package-metadata.v1",
+  "packageId": "aift.living-genome",
+  "version": "0.1.1",
+  "archive": {
+    "path": "dist/aift-living-genome-0.1.1.tar.gz",
+    "sha256": "142d1dc2bdfd0e2144852c8af9f0d8a345c9da1a296ab0706a77ce46f53dca13",
+    "bytes": 119587
+  },
+  "manifest": {
+    "path": "MANIFEST.json",
+    "sha256": "f81e9c3c434352272eaaea0fd054055fa80d6b6a35aede77f252aeefe215447d",
+    "entryCount": 25
+  },
+  "source": {
+    "flightPaper": {
+      "repository": "https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust",
+      "commit": "d9bc7b58a2588c2ddfd975aaf9ed38b1d752d2a9",
+      "manuscriptCommit": "39070879a32ed6164a302462f30fa39a1eea2107",
+      "manuscriptPath": "sources/flight-paper/docs/aetherion-flight-paper-post-quantum-sovereign-network.md",
+      "manuscriptSha256": "139ac2ce7d280bc1f051b77de44e340d7b6adc92a2421149f0c4b711c8333c0d",
+      "manifestPath": "sources/flight-paper/manifests/aetherion.flight-paper.json",
+      "manifestSha256": "ee4687475463086881bf8e6254e9a0a617da68e9e73ced0d77ab379032f1e83f",
+      "projectionPath": "sources/flight-paper/manifests/aetherion.flight-paper.projection.json",
+      "projectionSha256": "9a131837b76121074edf411210df1442ecc0ab6fe434a7f4b53715ef35a66f8e",
+      "documentId": "aift.flight-paper.aetherion",
+      "edition": "Second Genesis",
+      "status": "living-research-manuscript",
+      "chapterCount": 24,
+      "claimCount": 10
+    },
+    "genesis": {
+      "repository": "https://github.com/AIFreedomTrustFederation/AIFT-Genesis",
+      "commit": "b8f3eb2b4d5b9d008fa95afd79a2d705f9826929",
+      "livingGenomePath": "sources/genesis/manifests/living-genome.manifest.json",
+      "livingGenomeSha256": "6629961f138e5b2c3e3dbcb6675cd1a336473c9e7304951e566b101f0020b7f7",
+      "treePath": "sources/genesis/manifests/tree.manifest.json",
+      "treeSha256": "4cf51923ef9c7d62afbfbdc818692237b9b3498fbd7954ebcb1782d088d3b4f3",
+      "atlasPath": "sources/genesis/manifests/living-atlas.manifest.json",
+      "atlasSha256": "4d6e563c4a1d7beffb1d2c7d3026e133ca4ebec336fd041d77bc3284d03117b3",
+      "projectionCommit": "39070879a32ed6164a302462f30fa39a1eea2107"
+    },
+    "doctrine": {
+      "repository": "https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust",
+      "commit": "f3ca15a2a3139056dbced46546ded19ef1f467fc",
+      "ontologyPath": "sources/doctrine/ONTOLOGY.md",
+      "ontologySha256": "aec393fe56a7ff113fac2353f050e4d370936bb45a71181615f1bec80cb2bd1b"
+    },
+    "forge": {
+      "repository": "https://github.com/AIFreedomTrustFederation/AIFT-Forge",
+      "commit": "2d43b6cee1187bba0f3295670fd0b3b77e73199d",
+      "dependencyCommit": "2d43b6cee1187bba0f3295670fd0b3b77e73199d",
+      "builderBaseCommit": "cb44464f93beafbd0eaa76493d5ebea8b626a11e",
+      "build": "packages/living-genome/src/build.mjs",
+      "builderSha256": "c990f6985efbe4886869a9b25a4240cf635661bbf9219cbd0482c300ad7c6e88"
+    }
+  },
+  "authority": {
+    "ratifiedAmendment": false,
+    "executionAuthorized": false,
+    "monetaryActivation": false,
+    "productionCertified": false
+  },
+  "builtBy": "packages/living-genome/src/build.mjs",
+  "deterministic": true
+}
