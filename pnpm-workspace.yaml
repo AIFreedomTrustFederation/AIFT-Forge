@@ -14,7 +14,6 @@ overrides:
   'fast-uri@>=4.0.0 <4.2.3': ^4.2.3
   'glob@>=13.0.0 <13.0.7': ^13.0.7
   'js-yaml@>=4.0.0 <4.3.2': ^4.3.2
-  'tar@>=7.0.0 <7.5.24': ^7.5.24
   'undici@>=6.0.0 <6.29.1': ^6.29.1
   'undici@>=7.0.0 <7.30.1': ^7.30.1
   # Same-major patches for open Dependabot advisories (2026-12-22).
@@ -24,6 +23,16 @@ overrides:
   'semver@<5.7.3': ^5.7.3
   'semver@>=6.0.0 <6.3.2': ^6.3.2
   'semver@>=7.0.0 <7.8.6': ^7.8.6
+  # Cross-major exception (2026-12-24): every tar 7.x release is affected by the
+  # open tar advisories and the fix exists only in tar 8. electron-builder 26.18
+  # (app-builder-lib) and node-gyp 12 still declare tar ^7, but call only the
+  # package-root create/extract API, which tar 8 keeps. tests/tar-8-compat.test.mjs
+  # exercises those calls. tar 8's extract() no longer returns a stream, which
+  # node-gyp 12's header download relies on, so node-gyp moves to 13, which
+  # targets tar 8 and keeps the programmatic API that @electron/rebuild calls.
+  # Drop both when upstream declares tar ^8 and node-gyp ^13.
+  'tar@<8.0.2': ^8.0.2
+  'node-gyp@<13.2.0': ^13.2.0
 allowBuilds:
   electron-winstaller: true
   esbuild: true
