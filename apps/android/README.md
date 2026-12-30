@@ -35,6 +35,8 @@ Recommended app name:
 
 ## Android build path
 
+Requirements: Capacitor 9 (`@capacitor/core`, `@capacitor/android` and `@capacitor/cli` 9.2.1). Its CLI refuses to run on Node.js older than 24. The Android project it generates targets minSdk 26 (Android 8.0), compileSdk and targetSdk 37, with Gradle 9.8.2.
+
 From repo root after dependencies are installed:
 
 ```bash

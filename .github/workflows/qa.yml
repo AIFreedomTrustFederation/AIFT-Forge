@@ -97,7 +97,7 @@
         },
         {
           "name": "Check the tar 8 and node-gyp 13 floor against the pnpm tree",
-          "run": "pnpm exec vitest run tests/tar-floor.test.mjs"
+          "run": "AIFT_REQUIRE_PNPM_CONSUMERS=1 pnpm exec vitest run tests/tar-floor.test.mjs"
         },
         {
           "name": "Verify the install left the checkout unchanged",

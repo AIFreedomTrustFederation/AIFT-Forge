@@ -14,9 +14,9 @@ describe("critical dependency security floors", () => {
     const android = readJson("apps/android/package.json");
 
     expect(forgeCore.dependencies["simple-git"]).toBe("4.0.1");
-    expect(android.dependencies["@capacitor/android"]).toBe("8.4.3");
-    expect(android.dependencies["@capacitor/core"]).toBe("8.4.3");
-    expect(android.devDependencies["@capacitor/cli"]).toBe("8.4.3");
+    expect(android.dependencies["@capacitor/android"]).toBe("9.2.1");
+    expect(android.dependencies["@capacitor/core"]).toBe("9.2.1");
+    expect(android.devDependencies["@capacitor/cli"]).toBe("9.2.1");
   });
 
   it("forces and locks the patched argv parser", () => {
