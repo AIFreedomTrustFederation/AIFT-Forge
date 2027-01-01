@@ -17,10 +17,15 @@ describe("tar 8 floor", () => {
     const workspace = readFileSync(path.join(repoRoot, "pnpm-workspace.yaml"), "utf8");
     const lockfile = readFileSync(path.join(repoRoot, "pnpm-lock.yaml"), "utf8");
 
-    expect(workspace).toContain("'tar@<8.0.2': ^8.0.2");
+    expect(workspace).toContain("'tar@<8.2.2': ^8.2.2");
     expect(lockfile).not.toMatch(/^ {2}tar@[0-7]\./m);
     expect(lockfile).not.toMatch(/\btar: [0-7]\./);
     expect(lockfile).toMatch(/^ {2}tar@8\./m);
+    // Every locked tar 8 is at or above the floor (8.2.2 fixes the Windows
+    // drive-root and symlink extraction advisories).
+    for (const [, minor, patch] of lockfile.matchAll(/^ {2}tar@8\.(\d+)\.(\d+):/gm)) {
+      expect(Number(minor) > 2 || (Number(minor) === 2 && Number(patch) >= 2)).toBe(true);
+    }
   });
 });
 

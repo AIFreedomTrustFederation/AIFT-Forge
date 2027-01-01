@@ -31,7 +31,7 @@ overrides:
   # node-gyp 12's header download relies on, so node-gyp moves to 13, which
   # targets tar 8 and keeps the programmatic API that @electron/rebuild calls.
   # Drop both when upstream declares tar ^8 and node-gyp ^13.
-  'tar@<8.0.2': ^8.0.2
+  'tar@<8.2.2': ^8.2.2
   'node-gyp@<13.2.0': ^13.2.0
 allowBuilds:
   electron-winstaller: true
