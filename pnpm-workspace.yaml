@@ -26,7 +26,7 @@ overrides:
   # Cross-major exception (2026-12-24): every tar 7.x release is affected by the
   # open tar advisories and the fix exists only in tar 8. electron-builder 26.18
   # (app-builder-lib) and node-gyp 12 still declare tar ^7, but call only the
-  # package-root create/extract API, which tar 8 keeps. tests/tar-8-compat.test.mjs
+  # package-root create/extract API, which tar 8 keeps. tests/tar-floor.test.mjs
   # exercises those calls. tar 8's extract() no longer returns a stream, which
   # node-gyp 12's header download relies on, so node-gyp moves to 13, which
   # targets tar 8 and keeps the programmatic API that @electron/rebuild calls.

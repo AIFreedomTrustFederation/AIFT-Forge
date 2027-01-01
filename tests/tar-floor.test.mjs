@@ -56,6 +56,19 @@ const consumers = {
   "node-gyp": resolveFrom(["apps/desktop", "electron-builder", "app-builder-lib", "@electron/rebuild", "node-gyp"]),
 };
 
+// In the dedicated pnpm job, missing consumer resolution must fail rather
+// than silently skip the compatibility tests. The npm-only job may lack
+// these desktop dependencies by design.
+describe("installed pnpm consumers", () => {
+  it.skipIf(process.env.AIFT_REQUIRE_PNPM_CONSUMERS !== "1")(
+    "resolves both required desktop dependency consumers",
+    () => {
+      expect(consumers["app-builder-lib"]).not.toBeNull();
+      expect(consumers["node-gyp"]).not.toBeNull();
+    }
+  );
+});
+
 const scratch = mkdtempSync(path.join(tmpdir(), "forge-tar8-"));
 afterAll(() => rmSync(scratch, { recursive: true, force: true }));
 
